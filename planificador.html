@@ -100,6 +100,8 @@ td{border-bottom:1px solid var(--line);padding:7px 8px;vertical-align:top}
 td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
 tr.cl td{background:color-mix(in srgb,var(--red) 14%,transparent)}
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-right:6px}
+#nrcs td:nth-child(3){white-space:normal;min-width:6.5em}#nrcs td:nth-child(3) b{white-space:nowrap}#nrcs td:nth-child(3) small{display:block;font-size:12px;line-height:1.35;margin-top:2px}
+#nrcs td:first-child,#evals td:nth-child(2){padding-left:26px;text-indent:-18px}
 .ayl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:8px}
 .ayb{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;text-align:left;font:15px/1.35 Inter,sans-serif;color:var(--ink);background:var(--panel);border:2px solid transparent;border-radius:12px;padding:10px 12px;min-height:60px;cursor:pointer}
 .ayb[aria-pressed=true]{border-color:var(--ink);border-style:dashed}
@@ -343,7 +345,7 @@ function renderTables(k){
   const f=s=>String(s).split("/").reverse().join("");
   const o=k.ev.map((e,i)=>({e,i})).sort((p,q)=>f(p.e.f).localeCompare(f(q.e.f))||p.e.a-q.e.a);
   $("evals").tBodies[0].innerHTML=o.map(({e,i})=>`<tr class="${k.eb.has(i)?"cl":""}"><td class="n">${DAYS[e.d]} ${esc(String(e.f).slice(0,5))}</td><td><span class="dot" style="--c:${colorOf(e.k)}"></span>${esc(nameOf(e.k))}</td><td>${esc(e.t)}</td><td class="n">${e.ini}–${e.fin}</td></tr>`).join("")||`<tr><td colspan="4">Sin evaluaciones publicadas.</td></tr>`;
-  $("nrcs").tBodies[0].innerHTML=picked().map(p=>`<tr><td><span class="dot" style="--c:${colorOf(p.k)}"></span>${esc(nameOf(p.k))}</td><td class="n">${esc(p.s.sec)}</td><td class="n">${noNrc(p.s)?`<b style="color:var(--red)">Sin NRC publicado</b><br><small style="color:var(--mut)">Confírmalo en Canvas</small>`:`<b>${esc(p.s.nrc)}</b>`}${p.s.alt?`<br><small style="color:var(--mut)">Otro plan o mención: ${esc(p.s.alt.join(", "))}</small>`:""}</td><td>${esc(p.s.prof||"")}</td></tr>`).join("");
+  $("nrcs").tBodies[0].innerHTML=picked().map(p=>`<tr><td><span class="dot" style="--c:${colorOf(p.k)}"></span>${esc(nameOf(p.k))}</td><td class="n">${esc(p.s.sec)}</td><td class="n">${noNrc(p.s)?`<b style="color:var(--red)">Sin NRC publicado</b><br><small style="color:var(--mut)">Confírmalo en Canvas</small>`:`<b>${esc(p.s.nrc)}</b>`}${p.s.alt?`<small style="color:var(--mut)">Otro plan: ${esc(p.s.alt.join(", "))}</small>`:""}</td><td>${esc(p.s.prof||"")}</td></tr>`).join("");
 }
 
 const noNrc=s=>!/^\d+$/.test(String(s.nrc));
