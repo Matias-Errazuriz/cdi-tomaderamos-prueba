@@ -100,7 +100,7 @@ td{border-bottom:1px solid var(--line);padding:7px 8px;vertical-align:top}
 td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
 tr.cl td{background:color-mix(in srgb,var(--red) 14%,transparent)}
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-right:6px}
-#nrcs td:nth-child(3){white-space:normal;min-width:6.5em}#nrcs td:nth-child(3) b{white-space:nowrap}#nrcs td:nth-child(3) small{display:block;font-size:12px;line-height:1.35;margin-top:2px}
+#nrcs{table-layout:fixed}#nrcs th:nth-child(1){width:36%}#nrcs th:nth-child(2){width:4.2em}#nrcs th:nth-child(3){width:5.2em}#nrcs td{overflow-wrap:break-word;padding-inline:6px}#nrcs td:nth-child(3){white-space:normal}#nrcs td:nth-child(3) b{white-space:nowrap}#nrcs td:nth-child(3) small{display:block;font-size:12px;line-height:1.35;margin-top:2px}
 #nrcs td:first-child,#evals td:nth-child(2){padding-left:26px;text-indent:-18px}
 .ayl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:8px}
 .ayb{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;text-align:left;font:15px/1.35 Inter,sans-serif;color:var(--ink);background:var(--panel);border:2px solid transparent;border-radius:12px;padding:10px 12px;min-height:60px;cursor:pointer}
@@ -111,7 +111,7 @@ tr.cl td{background:color-mix(in srgb,var(--red) 14%,transparent)}
 .note{font-size:13px;color:var(--mut);margin-top:10px}
 .empty{color:var(--mut);font-size:15px;padding:14px;background:var(--panel);border-radius:12px}
 #load{color:var(--mut)}
-@media(max-width:800px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1000px){.two{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.grid{grid-template-columns:34px repeat(5,minmax(0,1fr))}.blk{font-size:11px;padding:3px}.blk b{font-size:11px}.blk i{display:none}
 table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
 @media(prefers-reduced-motion:no-preference){.blk{transition:top .2s,height .2s}}
@@ -345,7 +345,7 @@ function renderTables(k){
   const f=s=>String(s).split("/").reverse().join("");
   const o=k.ev.map((e,i)=>({e,i})).sort((p,q)=>f(p.e.f).localeCompare(f(q.e.f))||p.e.a-q.e.a);
   $("evals").tBodies[0].innerHTML=o.map(({e,i})=>`<tr class="${k.eb.has(i)?"cl":""}"><td class="n">${DAYS[e.d]} ${esc(String(e.f).slice(0,5))}</td><td><span class="dot" style="--c:${colorOf(e.k)}"></span>${esc(nameOf(e.k))}</td><td>${esc(e.t)}</td><td class="n">${e.ini}–${e.fin}</td></tr>`).join("")||`<tr><td colspan="4">Sin evaluaciones publicadas.</td></tr>`;
-  $("nrcs").tBodies[0].innerHTML=picked().map(p=>`<tr><td><span class="dot" style="--c:${colorOf(p.k)}"></span>${esc(nameOf(p.k))}</td><td class="n">${esc(p.s.sec)}</td><td class="n">${noNrc(p.s)?`<b style="color:var(--red)">Sin NRC publicado</b><br><small style="color:var(--mut)">Confírmalo en Canvas</small>`:`<b>${esc(p.s.nrc)}</b>`}${p.s.alt?`<small style="color:var(--mut)">Otro plan: ${esc(p.s.alt.join(", "))}</small>`:""}</td><td>${esc(p.s.prof||"")}</td></tr>`).join("");
+  $("nrcs").tBodies[0].innerHTML=picked().map(p=>`<tr><td><span class="dot" style="--c:${colorOf(p.k)}"></span>${esc(nameOf(p.k))}</td><td class="n">${esc(p.s.sec)}</td><td class="n">${noNrc(p.s)?`<b style="color:var(--red)">Sin NRC publicado</b><br><small style="color:var(--mut)">Confírmalo en Canvas</small>`:`<b>${esc(p.s.nrc)}</b>`}${p.s.alt?`<small style="color:var(--mut)">Otro plan: ${esc(p.s.alt.join(", "))}</small>`:""}</td><td>${esc(p.s.prof||"").replace(/\//g,"/<wbr>")}</td></tr>`).join("");
 }
 
 const noNrc=s=>!/^\d+$/.test(String(s.nrc));
